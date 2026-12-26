@@ -132,6 +132,7 @@ function carteExercice(e) {
         ...[1, 2, 3].map(n => el("span", { textContent: "●", className: n <= e.difficulte ? "plein" : "" })))),
     el("div", { className: "lieu", title: [e.chapitre, e.sous_chapitre].filter(Boolean).join(" · "),
       textContent: `${e.niveau === "spe" ? "Spé · " : ""}${COURTS[e.niveau][e.chapitre_numero]} · ex. ${e.numero} · ${nomFilieres(e)}` }),
+    e.verif ? el("p", { className: "alerte", textContent: "Énoncé ou corrigé en cours de vérification" }) : null,
     image(e.enonce_svg, "Énoncé"),
     el("div", { className: "pied" },
       ...e.notions.map(n => el("button", { type: "button", className: "notion", textContent: n, title: "Filtrer sur cette notion",
