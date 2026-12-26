@@ -1,10 +1,10 @@
 :root { --prune:#6b2f60; --bleu:#2f5a96; --vert:#3b7d57; --fond:#f6f4f0; --trait:#e4dfd6; --gris:#68645d; --encre:#23262f;
   --carte:#fff; --survol:#f7f9fd; --bouton:#2f5a96; --bouton-survol:#264b7e; --actif:#e3ebf7; --actif-trait:#b9cbe6; --etoile:#d5cfc4;
   --fond-bleu:#eef3fa; --trait-bleu:#d6e0ee; --texte-bleu:#264b7e; --fond-vert:#eff7f1; --fond-alerte:#fdf1d6; --texte-alerte:#7a4b00;
-  --ombre:0 1px 2px rgba(60,45,30,.06), 0 3px 12px rgba(60,45,30,.06); --titres:"Iowan Old Style", Palatino, Georgia, serif; }
+  --ombre:0 1px 2px rgba(60,45,30,.06), 0 3px 12px rgba(60,45,30,.06); --titres:Arial, Helvetica, sans-serif; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:0; background:var(--fond); color:var(--encre); font:15px/1.45 -apple-system, "Helvetica Neue", sans-serif; }
+body { margin:0; background:var(--fond); color:var(--encre); font:15px/1.45 Arial, Helvetica, sans-serif; }
 button, select, input { font:inherit; color:inherit; }
 button { background:var(--carte); border:1px solid var(--trait); border-radius:8px; padding:5px 12px; cursor:pointer; transition:background .15s, border-color .15s; }
 button:hover { border-color:var(--bleu); background:var(--survol); }
