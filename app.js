@@ -227,6 +227,10 @@ $("nuit").onclick = () => {
 };
 boutonNuit();
 
+// « À propos » : ouvert à la première visite, puis comme on l'a laissé
+$("apropos").open = localStorage.getItem("apropos") !== "ferme";
+$("apropos").ontoggle = () => localStorage.setItem("apropos", $("apropos").open ? "ouvert" : "ferme");
+
 document.addEventListener("keydown", ev => {
   if (!cles) return;
   if (ev.key === "Escape" && ouvert && !/INPUT|SELECT/.test(document.activeElement.tagName)) return fermer();
@@ -246,14 +250,16 @@ async function entrer(brut) {
   const k = await preparerCles(brut), contenu = await dechiffrer(CLE.donnees, k);
   if (!contenu) return false;
   cles = k;
-  ({ exercices, fiches } = JSON.parse(new TextDecoder().decode(contenu)));
+  let apropos;
+  ({ exercices, fiches, apropos } = JSON.parse(new TextDecoder().decode(contenu)));
+  $("apropos").append(...apropos.map(textContent => el("p", { textContent })));
   for (const e of exercices) {
     e.tete = simple([e.titre, ...e.notions].join(" "));
     e.tout = e.tete + " " + simple([e.chapitre, e.sous_chapitre, "exercice " + e.numero, e.texte].join(" "));
   }
   for (const f of fiches) { f.tete = simple(f.titre); f.tout = f.tete + " " + simple(f.texte); }
   $("porte").hidden = true;
-  for (const e of [$("recherche"), $("filtres"), $("verrouiller"), document.querySelector("main")]) e.hidden = false;
+  for (const e of [$("recherche"), $("filtres"), $("verrouiller"), $("apropos"), document.querySelector("main")]) e.hidden = false;
   changer();
   return true;
 }

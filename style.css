@@ -30,6 +30,10 @@ header { position:sticky; top:0; z-index:2; background:var(--carte); box-shadow:
 #filtres select.actif { background-color:var(--actif); border-color:var(--actif-trait); color:var(--bleu); font-weight:600; }
 #effacer { border:0; background:none; font-size:13px; color:var(--gris); padding:3px 6px; text-decoration:underline; }
 
+#apropos { max-width:1252px; margin:16px auto 0; padding:10px 18px; background:var(--fond-bleu); color:var(--texte-bleu); border-radius:10px; font-size:14px; }
+#apropos summary { cursor:pointer; font-weight:600; }
+#apropos p { margin:6px 0 0; }
+@media (max-width:1300px) { #apropos { margin:16px 24px 0; } }
 main { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; max-width:1300px; margin:0 auto; padding:20px 24px; align-items:start; }
 .compte { color:var(--gris); margin:0 0 10px; }
 .lieu { color:var(--gris); font-size:13px; }
@@ -132,5 +136,6 @@ dialog { color:inherit; border:0; }
 @media (max-width:900px) {
   header { position:static; padding:12px 14px 10px; }
   #haut { flex-wrap:wrap; } #recherche { order:1; flex:1 0 100%; } #nuit { margin-left:auto; }
+  #apropos { margin:14px 10px 0; }
   main { padding:14px 10px; gap:0; } aside { order:-1; } .exo { padding:12px; }
 }
