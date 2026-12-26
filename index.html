@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kholloscope</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script>if (localStorage.getItem("nuit")) document.documentElement.classList.add("nuit");</script>
+</head>
+<body>
+<header>
+  <div id="haut">
+    <h1 aria-label="Kholloscope"><svg viewBox="0.2 -6.85 7.5 6.9" aria-hidden="true"><path d="M 4.109375 -4.140625 L 4.75 -4.765625 C 5.84375 -5.828125 6.4375 -6.40625 7.0625 -6.46875 C 7.140625 -6.484375 7.28125 -6.484375 7.28125 -6.640625 C 7.28125 -6.8125 7.125 -6.8125 6.953125 -6.8125 L 4.84375 -6.8125 C 4.671875 -6.8125 4.515625 -6.8125 4.515625 -6.640625 C 4.515625 -6.484375 4.65625 -6.484375 4.734375 -6.46875 C 5 -6.421875 5.109375 -6.1875 5.109375 -5.96875 C 5.109375 -5.6875 4.953125 -5.53125 4.859375 -5.4375 L 3.765625 -4.40625 C 3.546875 -4.1875 2.96875 -3.625 2.734375 -3.40625 L 2.734375 -5.90625 C 2.734375 -6.40625 2.78125 -6.46875 3.359375 -6.46875 C 3.4375 -6.46875 3.609375 -6.46875 3.609375 -6.640625 C 3.609375 -6.8125 3.46875 -6.8125 3.28125 -6.8125 L 0.578125 -6.8125 C 0.390625 -6.8125 0.234375 -6.8125 0.234375 -6.640625 C 0.234375 -6.46875 0.421875 -6.46875 0.5 -6.46875 C 1.078125 -6.46875 1.109375 -6.390625 1.109375 -5.90625 L 1.109375 -0.921875 C 1.109375 -0.453125 1.078125 -0.34375 0.5625 -0.34375 C 0.40625 -0.34375 0.234375 -0.34375 0.234375 -0.171875 C 0.234375 0 0.390625 0 0.578125 0 L 3.28125 0 C 3.46875 0 3.609375 0 3.609375 -0.171875 C 3.609375 -0.34375 3.4375 -0.34375 3.328125 -0.34375 C 2.765625 -0.34375 2.734375 -0.4375 2.734375 -0.921875 L 2.734375 -2.84375 L 3.015625 -3.09375 L 4.78125 -1 L 5.03125 -0.6875 C 5.140625 -0.546875 5.140625 -0.53125 5.203125 -0.390625 C 5.140625 -0.390625 5.109375 -0.375 5.078125 -0.359375 C 4.84375 -0.3125 4.78125 -0.3125 4.78125 -0.171875 C 4.78125 0 4.921875 0 5.109375 0 L 7.328125 0 C 7.5 0 7.65625 0 7.65625 -0.171875 C 7.65625 -0.3125 7.53125 -0.34375 7.46875 -0.34375 C 7.3125 -0.375 7.28125 -0.40625 7.203125 -0.484375 C 7.109375 -0.5625 7.03125 -0.640625 6.984375 -0.703125 Z M 6.140625 -6.46875 C 5.828125 -6.234375 5.8125 -6.234375 5.453125 -5.921875 C 5.453125 -6.078125 5.453125 -6.265625 5.328125 -6.46875 Z M 1.390625 -0.34375 C 1.46875 -0.53125 1.46875 -0.78125 1.46875 -0.890625 L 1.46875 -5.921875 C 1.46875 -6.046875 1.46875 -6.296875 1.390625 -6.46875 L 2.46875 -6.46875 C 2.390625 -6.296875 2.390625 -6.046875 2.390625 -5.921875 L 2.390625 -0.890625 C 2.390625 -0.78125 2.390625 -0.53125 2.46875 -0.34375 Z M 3.859375 -3.90625 L 6.828125 -0.34375 L 5.546875 -0.34375 C 5.53125 -0.515625 5.53125 -0.609375 5.28125 -0.9375 C 5.0625 -1.21875 4.484375 -1.875 4.265625 -2.15625 C 4.0625 -2.40625 3.375 -3.21875 3.28125 -3.328125 Z M 3.859375 -3.90625"/></svg>holloscope</h1>
+    <input id="recherche" type="search" placeholder="Chercher un exercice ou une fiche…" autocomplete="off" aria-label="Recherche" hidden>
+    <button id="nuit" type="button"></button>
+    <button id="verrouiller" type="button" title="Redemander le mot de passe sur cet appareil" hidden>Verrouiller</button>
+  </div>
+  <div id="filtres" hidden>
+    <select id="f-niveau" aria-label="Niveau"><option value="">Sup et spé</option><option value="sup">Sup</option><option value="spe">Spé</option></select>
+    <select id="f-filiere" aria-label="Filière"></select>
+    <select id="f-chapitre" aria-label="Chapitre"></select>
+    <select id="f-notion" aria-label="Notion"></select>
+    <select id="f-difficulte" aria-label="Difficulté"><option value="">Toute difficulté</option><option value="1">Difficulté 1</option><option value="2">Difficulté 2</option><option value="3">Difficulté 3</option></select>
+    <button id="effacer" type="button">Tout effacer</button>
+  </div>
+</header>
+<form id="porte">
+  <h2>Accès réservé aux élèves</h2>
+  <label for="mot">Mot de passe</label>
+  <input id="mot" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <label class="voir"><input id="voir" type="checkbox"> Afficher le mot de passe</label>
+  <button class="principal">Entrer</button>
+  <p id="porte-message" role="status"></p>
+</form>
+<main hidden>
+  <section id="exercices" aria-live="polite"></section>
+  <aside><section><details id="fiches"><summary>Fiches de révision</summary><div id="liste-fiches"></div></details></section></aside>
+</main>
+<script src="cle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
